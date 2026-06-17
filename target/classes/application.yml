@@ -1,0 +1,46 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+
+spring:
+  application:
+    name: edu-inicial-ia
+  datasource:
+    url: jdbc:h2:mem:eduinicialdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-5.4-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+app:
+  security:
+    demo-token: demo-token-maestra-inicial
+  cors:
+    allowed-origins: http://localhost:4200,http://192.168.18.198:4200
+
+
+  ai:
+    knowledge:
+      enabled: true
+      resource-path: knowledge/programa-curricular-educacion-inicial.pdf
+      title: Programa curricular de Educación Inicial - MINEDU

@@ -1,0 +1,46 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+
+spring:
+  application:
+    name: edu-inicial-ia
+  datasource:
+    url: jdbc:postgresql://localhost:5432/edu_inicial
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate          # usamos scripts SQL, no auto-DDL
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-5.4-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+app:
+  security:
+    demo-token: demo-token-maestra-inicial
+  cors:
+    allowed-origins: http://localhost:4200,http://192.168.18.198:4200
+
+
+  ai:
+    knowledge:
+      enabled: true
+      resource-path: knowledge/programa-curricular-educacion-inicial.pdf
+      title: Programa curricular de Educación Inicial - MINEDU
